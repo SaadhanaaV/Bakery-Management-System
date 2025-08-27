@@ -1,0 +1,28 @@
+-- bakery.sql — schema for Bakery Management System
+CREATE DATABASE IF NOT EXISTS bakery_db;
+USE bakery_db;
+
+CREATE TABLE IF NOT EXISTS items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  price DECIMAL(10,2) NOT NULL,
+  stock INT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS sales (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  item_id INT NOT NULL,
+  qty INT NOT NULL,
+  amount DECIMAL(10,2) NOT NULL,
+  sold_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_sales_item FOREIGN KEY (item_id) REFERENCES items(id)
+);
+
+-- Optional users table (uncomment if needed)
+-- CREATE TABLE IF NOT EXISTS users (
+--   id INT AUTO_INCREMENT PRIMARY KEY,
+--   username VARCHAR(50) UNIQUE NOT NULL,
+--   role ENUM('ADMIN','STAFF') DEFAULT 'STAFF',
+--   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- );
